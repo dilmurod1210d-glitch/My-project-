@@ -1,0 +1,12 @@
+[
+ {"id": "v01", "text": "Bu BAD ishlab chiqarish sexining rejasi. XASSP bo'yicha unda nima xato?"},
+ {"id": "v02", "text": "Avval yaxshi tomoni: toza blok omborlardan devor bilan ajratilgan, qabul va jo'natish eshiklari alohida."},
+ {"id": "v03", "text": "Birinchi xato: xodimlar toza koridorga qadoqlash xonasidan to'g'ridan-to'g'ri kiradi, kiyinish xonasi esa sexning narigi chetida."},
+ {"id": "v04", "text": "Kiyinish shlyuzi kerak. Uni qadoqlash xonasining chap qismiga qo'yamiz: qo'l yuvish, dezinfeksiya, toza kiyim."},
+ {"id": "v05", "text": "Ikkinchi xato: xom ashyo aralashtirish xonasiga shlyuzsiz kiradi. Bu yerga ikki eshikli material shlyuzi kerak."},
+ {"id": "v06", "text": "Uchinchi xato: tortish xonasi umuman yo'q. Noto'g'ri doza esa eng katta xavflardan biri."},
+ {"id": "v07", "text": "Sirop va sprey xonasi koridorga eshiksiz ochiq. Bu yerga o'zi yopiladigan eshik kerak."},
+ {"id": "v08", "text": "Omborlarda karantin joyi ham, brak uchun qulfli katak ham yo'q."},
+ {"id": "v09", "text": "Rejada yana yo'q narsalar: uskuna yuvish xonasi, laboratoriya, chiqindi yo'li va havo bosimi farqi."},
+ {"id": "v10", "text": "Xulosa: avval uchta asosiy xatoni tuzating. Kiyinish shlyuzi, material shlyuzi va tortish xonasi."}
+]
