@@ -1,0 +1,103 @@
+1
+00:00:00,750 --> 00:00:04,660
+Bu BAD ishlab chiqarish sexining rejasi.
+
+2
+00:00:04,700 --> 00:00:07,780
+XASSP bo'yicha unda nima xato?
+
+3
+00:00:07,950 --> 00:00:09,200
+Avval yaxshi tomoni:
+
+4
+00:00:09,240 --> 00:00:12,790
+toza blok omborlardan devor bilan ajratilgan,
+
+5
+00:00:12,830 --> 00:00:15,520
+qabul va jo'natish eshiklari alohida.
+
+6
+00:00:15,750 --> 00:00:17,050
+Birinchi xato:
+
+7
+00:00:17,090 --> 00:00:21,430
+xodimlar toza koridorga qadoqlash xonasidan to'g'ridan-to'g'ri kiradi,
+
+8
+00:00:21,470 --> 00:00:24,300
+kiyinish xonasi esa sexning narigi chetida.
+
+9
+00:00:25,350 --> 00:00:26,910
+Kiyinish shlyuzi kerak.
+
+10
+00:00:26,950 --> 00:00:30,230
+Uni qadoqlash xonasining chap qismiga qo'yamiz:
+
+11
+00:00:30,270 --> 00:00:33,210
+qo'l yuvish, dezinfeksiya, toza kiyim.
+
+12
+00:00:33,550 --> 00:00:34,960
+Ikkinchi xato:
+
+13
+00:00:35,000 --> 00:00:37,930
+xom ashyo aralashtirish xonasiga shlyuzsiz kiradi.
+
+14
+00:00:37,970 --> 00:00:41,420
+Bu yerga ikki eshikli material shlyuzi kerak.
+
+15
+00:00:42,050 --> 00:00:46,000
+Uchinchi xato: tortish xonasi umuman yo'q.
+
+16
+00:00:46,040 --> 00:00:49,390
+Noto'g'ri doza esa eng katta xavflardan biri.
+
+17
+00:00:49,750 --> 00:00:52,890
+Sirop va sprey xonasi koridorga eshiksiz ochiq.
+
+18
+00:00:52,930 --> 00:00:56,430
+Bu yerga o'zi yopiladigan eshik kerak.
+
+19
+00:00:56,650 --> 00:00:58,670
+Omborlarda karantin joyi ham,
+
+20
+00:00:58,710 --> 00:01:01,420
+brak uchun qulfli katak ham yo'q.
+
+21
+00:01:01,750 --> 00:01:03,950
+Rejada yana yo'q narsalar:
+
+22
+00:01:03,990 --> 00:01:06,700
+uskuna yuvish xonasi, laboratoriya,
+
+23
+00:01:06,740 --> 00:01:09,540
+chiqindi yo'li va havo bosimi farqi.
+
+24
+00:01:09,950 --> 00:01:13,610
+Xulosa: avval uchta asosiy xatoni tuzating.
+
+25
+00:01:13,670 --> 00:01:14,920
+Kiyinish shlyuzi,
+
+26
+00:01:14,960 --> 00:01:17,530
+material shlyuzi va tortish xonasi.
