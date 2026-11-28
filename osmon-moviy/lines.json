@@ -1,0 +1,62 @@
+[
+ {
+  "id": "v01",
+  "text": "Nega osmon moviy?",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Nega osmon moviy?"
+ },
+ {
+  "id": "v02",
+  "text": "Quyosh nuri oq ko'rinadi. Aslida u kamalakning barcha ranglari aralashmasi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Quyosh nuri oq koʻrinadi. Aslida u kamalakning barcha ranglari aralashmasi."
+ },
+ {
+  "id": "v03",
+  "text": "Har bir rang to'lqin. Qizilning to'lqini uzun, ko'kniki esa qisqa.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Har bir rang toʻlqin. Qizilning toʻlqini uzun, koʻkniki esa qisqa."
+ },
+ {
+  "id": "v04",
+  "text": "Nur havoga kirib, azot va kislorod molekulalariga uriladi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Nur havoga kirib, azot va kislorod molekulalariga uriladi."
+ },
+ {
+  "id": "v05",
+  "text": "Molekulalar juda mayda. Ular qisqa to'lqinlarni ko'proq sochadi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Molekulalar juda mayda. Ular qisqa toʻlqinlarni koʻproq sochadi."
+ },
+ {
+  "id": "v06",
+  "text": "Ko'k nur qizilga qaraganda besh baravardan ko'proq sochiladi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Koʻk nur qizilga qaraganda besh baravardan koʻproq sochiladi."
+ },
+ {
+  "id": "v07",
+  "text": "U osmonning har tomonidan ko'zimizga keladi. Shuning uchun osmon moviy.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "U osmonning har tomonidan koʻzimizga keladi. Shuning uchun osmon moviy."
+ },
+ {
+  "id": "v08",
+  "text": "Binafsha undan ham ko'p sochiladi, lekin Quyosh uni kam chiqaradi, ko'zimiz ham uni yomon sezadi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Binafsha undan ham koʻp sochiladi, lekin Quyosh uni kam chiqaradi, koʻzimiz ham uni yomon sezadi."
+ },
+ {
+  "id": "v09",
+  "text": "Kechqurun esa nur havoda ancha uzoq yo'l bosadi. Ko'k yo'lda sochilib ketadi, bizga qizil va to'q sariq yetib keladi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Kechqurun esa nur havoda ancha uzoq yoʻl bosadi. Koʻk yoʻlda sochilib ketadi, bizga qizil va toʻq sariq yetib keladi."
+ },
+ {
+  "id": "v10",
+  "text": "Demak, osmon moviy, chunki havo ko'kni sochadi.",
+  "voice": "uz-UZ-MadinaNeural",
+  "say": "Demak, osmon moviy, chunki havo koʻkni sochadi."
+ }
+]
