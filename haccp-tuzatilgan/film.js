@@ -59,7 +59,7 @@ export async function build() {
   D(K, T('XASSP: tuzatilgan reja', 400, 760, { h: 200, w: 20 }), .3, 2.6, { minGap: .02, maxGap: .05 });
   const outer = [wall(0, 0, 31, 0, { w: 14 }), wall(31, 0, 31, 12.2, { w: 14 }), wall(31, 12.2, 30.9, 12.2, { w: 14 }), wall(30.0, 12.2, 25, 12.2, { w: 14 }), wall(24, 12.2, 13.5, 12.2, { w: 14 }), wall(12.5, 12.2, 0, 12.2, { w: 14 }), wall(0, 12.2, 0, 0, { w: 14 })];
   const inner = [
-    wall(0, 3.4, 5.0, 3.4), wall(5.9, 3.4, 31, 3.4), wall(3.2, 0, 3.2, 3.4), wall(10.3, 0, 10.3, 3.4),
+    wall(0, 3.4, 5.0, 3.4), wall(5.9, 3.4, 15.6, 3.4), wall(17.2, 3.4, 31, 3.4), wall(3.2, 0, 3.2, 3.4), wall(13.5, 0, 13.5, 2.6),
     wall(3.4, 3.4, 3.4, 9.9), wall(0, 5.6, 3.4, 5.6), wall(0, 7.8, 3.4, 7.8),
     wall(6.8, 4.6, 10.3, 4.6), wall(6.8, 4.6, 6.8, 9.9), wall(6.8, 7.4, 10.3, 7.4),
     wall(0, 9.9, 4.5, 9.9), wall(5.3, 9.9, 10.3, 9.9),
@@ -68,15 +68,17 @@ export async function build() {
     wall(19.3, 3.4, 19.3, 3.7), wall(19.3, 4.5, 19.3, 12.2), wall(27.3, 3.4, 27.3, 3.7), wall(27.3, 4.5, 27.3, 12.2),
   ];
   const oldDoor = door(12.2, 7.5, .8, 0, Math.PI / 2, { alpha: .9 });
+  // packaging-materials store: a door to the syrup room (bottom of the partition) and a double door down to the packing hall
+  const storeDoors = [...door(13.5, 2.6, .8, Math.PI / 2, 0, { dir: -1 }), ...door(15.6, 3.4, .8, 0, Math.PI / 2), ...door(17.2, 3.4, .8, Math.PI, Math.PI / 2, { dir: -1 })];
   const racks = [];
   const rack = (x0, y0, x1, y1) => { const [a, b] = m(x0, y0), [c, d] = m(x1, y1); racks.push(W.poly([[a, b], [c, b], [c, d], [a, d], [a, b]], { w: 5, alpha: .45 }), W.line(a, b, c, d, { w: 4, alpha: .35, bow: 0 })); };
-  rack(12, .5, 30.5, 1.1); rack(12, 2.1, 30.5, 2.7); rack(13.5, 8.6, 18.5, 9.2);
+  rack(14.3, .5, 30.5, 1.1); rack(14.3, 2.1, 30.5, 2.7); rack(13.5, 8.6, 18.5, 9.2);
   for (const x of [20.5, 22, 23.5]) rack(x, 5.2, x + .6, 11.4);
   D(K, outer, 2.7, 3.7, { minGap: .02, maxGap: .04, travel: 9000 });
-  D(K, [...inner, ...oldDoor], 3.75, 5.2, { minGap: .01, maxGap: .025, travel: 9000 });
-  D(K, racks, 5.25, 5.7, { minGap: .005, maxGap: .01, travel: 12000 });
+  D(K, [...inner, ...oldDoor, ...storeDoors], 3.75, 5.25, { minGap: .01, maxGap: .025, travel: 9000 });
+  D(K, racks, 5.3, 5.72, { minGap: .005, maxGap: .01, travel: 12000 });
   const labels = [
-    label('suv', 1.6, 2.1), label('sirop, sprey', 6.7, 2.1), label('qadoq materiallari', 21, 1.95, 100),
+    label('suv', 1.6, 2.1), label('sirop, sprey', 8.35, 2.1), label('qadoq materiallari', 22.4, 1.95, 100),
     label('tabletka', 1.75, 5.05, 70), label('kapsula', 1.75, 7.25, 70), label('blister', 1.7, 9.3, 70),
     label('toza', 5.1, 6.6, 80), label('koridor', 5.1, 7.4, 80), label('shamcha', 8.55, 6.4, 72), label('sashe', 8.55, 8.9, 72),
     label('aralashtirish', 5.2, 11.5, 80), label('qadoqlash', 16.2, 6.4, 90), label('xom ashyo', 15.6, 10.2, 90),
