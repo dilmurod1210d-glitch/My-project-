@@ -2,7 +2,9 @@ XASSP: tuzatilgan reja — credits for third-party assets
 
 Voice: ElevenLabs (eleven_v4), library voice "Akmal - Reels and Shorts" — generated on the user's ElevenLabs account; use under ElevenLabs' terms.
 Lettering: EMS Tech single-line font by Sheldon B. Michaels (SIL Open Font License 1.1), via the npm package "hersheytext" (MIT).
-Subtitles: Architects Daughter by Kimberly Geswein (SIL Open Font License 1.1), fonts/OFL-ArchitectsDaughter.txt.
+Subtitles: Caveat by Impallari Type (SIL Open Font License 1.1), fonts/OFL-Caveat.txt (Latin version: Architects Daughter, OFL).
+Cyrillic board capitals: drawn for this film in the EMS Tech hand (cyr.js); shared letters come from EMS Tech.
+Logos: Akson Pharmaceutical company and MegavitFarm, supplied by the user (logos/); used at the user's request.
 Music samples: Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
 Board engine, foley and score: written in code for this film (Lemo-Opuscar Whiteboard Explainer style).
 Content: floor plan sketched from the user's workshop drawing; the seven changes from the user's document "HACCP_rejasi.docx" (section 2).

@@ -192,6 +192,8 @@ const EXTRA = {                                     // glyphs the fonts lack, dr
   '°': { w: 260, s: [[130, 660, 80, 630, 80, 570, 130, 540, 180, 570, 180, 630, 130, 660]] },
 };
 export async function loadFont(name, url) { FONTS[name] = (await (await fetch(url)).json()).glyphs; }
+export const fontGlyphs = name => FONTS[name];
+export function addGlyphs(name, map) { Object.assign(FONTS[name], map); }
 // returns Stroke[] (in writing order) + .width; opts: {h (cap height), font, align, color, w, spacing, slant, seed}
 export function text(str, x, y, o = {}) {
   const G = FONTS[o.font || 'tech'], h = o.h ?? 60, k = h / 677, sp = o.spacing ?? 1, sl = o.slant ?? 0;

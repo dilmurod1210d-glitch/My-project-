@@ -76,6 +76,12 @@ def eraser(d, rewind=False):
     else: mod = .45 + .55 * np.abs(np.sin(np.pi * t / d * 7))            # zig-zag strokes
     a = np.minimum(1, t / .04) * np.minimum(1, (d - t) / .06)
     return base * mod * a * .5
+def magnet(big=0):
+    d = .5; x = np.zeros(int(d * SR))
+    c = bp(rng.standard_normal(int(.005 * SR)), 2000, 9000) * np.linspace(1, 0, int(.005 * SR)) * 1.5; x[:len(c)] += c
+    x += ring([830, 1370, 2210, 3120], [.07, .05, .035, .02], [.35, .25, .15, .08], d)   # steel face of the board
+    x += ring([140 + 30 * big], [.09 + .06 * big], [.9 + .6 * big], d) * .9          # board body thump
+    return x * (.55 + .35 * big)
 def whoosh(d, v=1.):
     n = int(d * SR); t = tt(d); sh = np.sin(np.pi * t / d) ** 2
     x = bp(rng.standard_normal(n), 300, 2400) * sh
@@ -95,6 +101,7 @@ for e in E:
     ty, t = e['type'], e['t']; pan = e.get('pan', 0); z = e.get('z', 1); off = db(-9) if e.get('on', 1) == 0 else 1
     if ty in ('stroke', 'write', 'dash'): put(fol, marker(e['dur'], e['len'], ty, e.get('pen'), z), t, off * (.8 if ty == 'write' else 1.), pan)
     elif ty == 'tap': put(fol, tap(z), t, off, pan)
+    elif ty == 'magnet': put(fol, magnet(e.get('big', 0)), t, 1.0, .3)
     elif ty == 'erase': put(fol, eraser(e['dur']), t, 1.0, .1)
     elif ty == 'cap': put(fol, cap_pop(), t, 1, .35)
     elif ty == 'capOn': put(fol, cap_on(), t, 1, .45)
@@ -108,7 +115,7 @@ for pen, L in by_pen.items():
             put(fol, whoosh(.38, .35), a['t'] + a['dur'], 1, .5); put(fol, whoosh(.42, .45), b['t'] - .42, 1, .4)
     put(fol, whoosh(.42, .45), L[0]['t'] - .42, 1, .4)
 # camera moves
-for t0, d, v in [(2.6, 1.1, .5), (8.1, 1.3, .45), (17.7, 1.2, .5), (25.6, 1.0, .5), (31.0, 1.1, .45), (40.1, 1.0, .45), (47.4, 1.0, .55), (53.1, 1.0, .45), (60.5, 1.4, .5), (65.1, 1.0, .45), (69.0, .9, .45), (75.4, 1.2, .5)]:
+for t0, d, v in [(2.6, 1.1, .5), (8.1, 1.3, .45), (17.7, 1.2, .5), (25.6, 1.0, .5), (31.0, 1.1, .45), (40.1, 1.0, .45), (47.4, 1.0, .55), (53.1, 1.0, .45), (60.5, 1.4, .5), (65.1, 1.0, .45), (69.0, .9, .45), (75.4, 1.2, .5), (79.8, 1.4, .5)]:
     put(fol, whoosh(d, v), t0, 1, 0)
 
 # ───────── room: tone + a wall clock heard only in the quiet opening and ending

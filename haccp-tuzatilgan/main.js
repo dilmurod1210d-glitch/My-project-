@@ -1,5 +1,5 @@
 const mod = await import('./film.js');
-await document.fonts.load('44px AD');
+await document.fonts.load('54px CV');
 const F = await mod.build();
 const ctx = document.getElementById('c').getContext('2d');
 window.DUR = F.dur; window.EV = [...F.ev, { t: 0, type: 'cues', ...F.cues }]; window.SUBS = F.subs || [];

@@ -3,14 +3,18 @@
 // with an orange number; the checklist on the right collects them. Rooms are approximate (sketch of the user's drawing).
 import * as W from './engine/wb.js';
 import { clamp, lerp, mulberry } from '/core/lib.js';
+import { cyr, cyrGlyphs } from './cyr.js';
 
 const { INK } = W;
 export const BPM = 100, BEAT = 60 / BPM, T0 = 0.6;
 export const VO = { v01: 0.8, v02: 8.6, v03: 18.4, v04: 26.3, v05: 31.7, v06: 40.8, v07: 48.1, v08: 53.8, v09: 61.3, v10: 69.6 };
-export const END = 79.5;
+export const END = 83.0;
 
 export async function build() {
   await W.loadFont('tech', 'fonts/EMSTech.json');
+  W.addGlyphs('tech', cyrGlyphs(W.fontGlyphs('tech')));
+  const img = async src => { const im = new Image(); im.src = src; await im.decode(); return im; };
+  const LOGO = { akson: await img('logos/akson.png'), mega: await img('logos/megavitfarm.png') };
   const words = await (await fetch('voices/words.json')).json();
   const lines = await (await fetch('lines.json')).json();
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -26,7 +30,8 @@ export async function build() {
   const O = new W.Pen('orange', INK.orange, { park: [2350, 1150] });
   const B = new W.Pen('blue', INK.blue, { park: [2100, 1420] });
   const PENS = [K, O, B];
-  const T = W.text;
+  // board text: Uzbek Latin in the source, written on the board as Cyrillic capitals (a little smaller: capitals are wider)
+  const T = (s, x, y, o = {}) => /[A-Za-z]/.test(s) ? W.text(cyr(s).toUpperCase(), x, y, { ...o, h: (o.h ?? 60) * .74 }) : W.text(s, x, y, o);
   const D = (pen, shapes, a, b, o = {}) => tl.draw(pen, shapes, a, { by: b, ...o });
   const X0 = 400, Y0 = 1000, S = 180;
   const m = (x, y) => [X0 + x * S, Y0 + y * S];
@@ -188,10 +193,34 @@ export async function build() {
     [69.9, 2350, 2950, .45, 0, 'io'],           // down to the open questions
     [75.2, 2360, 2955, .46, 0, 'l'],
     [76.6, 4150, 2120, .255, 0, 'io'],          // the whole board again
-    [END, 4150, 2120, .252, 0, 'l'],
+    [79.7, 4150, 2120, .252, 0, 'l'],
+    [81.2, 5940, 580, .93, 0, 'io'],            // push into the two logos
+    [END, 5942, 582, .94, 0, 'l'],
   ]);
 
   const board = new W.Board(tl, { ghosts });
+  // the two company logos: printed cards held on the board by magnets, dropped on as the plan appears
+  const CARDS = [{ im: LOGO.akson, x: 4980, y: 230, w: 1100, t: 2.75 }, { im: LOGO.mega, x: 6300, y: 170, w: 560, t: 3.15 }];
+  for (const cd of CARDS) { cd.h = cd.w * cd.im.height / cd.im.width; tl.cue(cd.t + .3, 'magnet'); }
+  board.objs.push({ draw: (ctx, t, c) => {
+    for (const cd of CARDS) {
+      if (t < cd.t) continue;
+      const u = clamp((t - cd.t) / .3), e = 1 - (1 - u) ** 3, lift = 1 - e, pad = 46;
+      W.applyCam(ctx, c); ctx.globalAlpha = Math.min(1, u * 2.5);
+      const sc = 1 + lift * .06, cx = cd.x + cd.w / 2, cy = cd.y + cd.h / 2 - lift * 60;
+      ctx.translate(cx, cy); ctx.rotate(-.012 + lift * .03); ctx.scale(sc, sc);
+      const X = -cd.w / 2 - pad, Y = -cd.h / 2 - pad, Wd = cd.w + 2 * pad, Hd = cd.h + 2 * pad;
+      ctx.save(); ctx.shadowColor = 'rgba(40,40,50,.28)'; ctx.shadowBlur = 26 + lift * 50; ctx.shadowOffsetX = 10 + lift * 30; ctx.shadowOffsetY = 14 + lift * 40;
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(X, Y, Wd, Hd, 10); ctx.fill(); ctx.restore();
+      ctx.drawImage(cd.im, -cd.w / 2, -cd.h / 2, cd.w, cd.h);
+      const mx = 0, my = Y + 8, r = 34;                 // magnet
+      ctx.save(); ctx.shadowColor = 'rgba(30,30,40,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 9;
+      const g = ctx.createRadialGradient(mx - 10, my - 12, 4, mx, my, r); g.addColorStop(0, '#9aa0aa'); g.addColorStop(.5, '#3a3f48'); g.addColorStop(1, '#1d2026');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(mx - 11, my - 13, 10, 5, -.6, 0, Math.PI * 2); ctx.fill();
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    }
+  } });
   board.objs.push({ draw: (ctx, t, c) => { for (const e of tl.erasers) W.drawEraser(ctx, e, t, c); } });
   if (!new URLSearchParams(location.search).has('nopens')) board.objs.push({ draw: (ctx, t, c) => { for (const p of PENS) W.drawMarker(ctx, p, W.penPose(p, t, cam), c, t); } });
 
@@ -207,7 +236,7 @@ export async function build() {
     let c0 = 0;
     for (const p of parts) {
       const f0 = c0 / L.text.length, f1 = (c0 + p.trimEnd().length) / L.text.length; c0 += p.length;
-      subs.push({ t0: t0 + (f0 === 0 ? ws[0][1] : timeAt(f0)) - .05, t1: t0 + (f1 >= .999 ? ws[ws.length - 1][2] : timeAt(f1)) + .45, text: p.trim() });
+      subs.push({ t0: t0 + (f0 === 0 ? ws[0][1] : timeAt(f0)) - .05, t1: t0 + (f1 >= .999 ? ws[ws.length - 1][2] : timeAt(f1)) + .45, text: cyr(p.trim()) });
     }
   }
   for (let i = 0; i < subs.length; i++) { const nx = subs[i + 1] ? subs[i + 1].t0 - .04 : 1e9; subs[i].t1 = Math.min(Math.max(subs[i].t1, subs[i].t0 + 1.8), nx); }
@@ -215,14 +244,14 @@ export async function build() {
     draw: (ctx, t) => {
       const s = subs.find(s => t >= s.t0 && t < s.t1); if (!s) return;
       const a = Math.min(1, (t - s.t0) / .12, (s.t1 - t) / .12);
-      ctx.font = '44px AD';
+      ctx.font = '54px CV';
       const w = ctx.measureText(s.text).width + 64, h = 70, y0 = 1038 - h;
       ctx.globalAlpha = a * .9; ctx.fillStyle = '#fdfcf8'; ctx.shadowColor = 'rgba(30,30,40,.18)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
       ctx.beginPath(); ctx.roundRect(960 - w / 2, y0, w, h, 14); ctx.fill();
       ctx.shadowColor = 'transparent'; ctx.globalAlpha = a;
       ctx.fillStyle = INK.orange; ctx.fillRect(960 - w / 2 + 22, y0 + h - 12, 36, 4);
       ctx.fillStyle = '#23262c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(s.text, 960, y0 + 37);
+      ctx.fillText(s.text, 960, y0 + 39);
     }
   });
 

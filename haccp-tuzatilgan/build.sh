@@ -12,7 +12,7 @@ node core/render/events.mjs "$HERE"
 "$LIB/.venv/bin/python" "$HERE/music.py"
 "$LIB/.venv/bin/python" "$HERE/mix.py"
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --out "$HERE/out/video.mp4"
-sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/haccp-tuzatilgan.mp4" 24 1
-LIB="$LIB" node "$HERE/tools/subs.mjs" && "$LIB/.venv/bin/python" core/render/srt.py "$HERE/out/subs.json" "$HERE/subtitles_uz.srt"
-node core/render/still.mjs "$HERE" 79 --q 'nosubs=1&nopens=1&poster=1' --prefix po_ --out "$HERE/out" && cp "$HERE/out/po_79.jpg" "$HERE/tuzatilgan-reja.jpg"
-echo "built $HERE/haccp-tuzatilgan.mp4"
+sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/haccp-tuzatilgan-kirill.mp4" 24 1
+LIB="$LIB" node "$HERE/tools/subs.mjs" && "$LIB/.venv/bin/python" core/render/srt.py "$HERE/out/subs.json" "$HERE/subtitles_uz_kirill.srt"
+node core/render/still.mjs "$HERE" 79 --q 'nosubs=1&nopens=1&poster=1' --prefix po_ --out "$HERE/out" && cp "$HERE/out/po_79.jpg" "$HERE/tuzatilgan-reja-kirill.jpg"
+echo "built $HERE/haccp-tuzatilgan-kirill.mp4"

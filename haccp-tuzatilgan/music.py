@@ -68,6 +68,8 @@ Lf = C['end10'] + .5
 n(Lf, 'timpani', 'G2', 3, .55, 0, .8)
 for p in ['G2', 'D3', 'G3', 'B3', 'D4', 'G4', 'B4', 'D5']: n(Lf, 'harp', p, 4, .5, 0, .6)
 for p, pan in [('G4', -.3), ('D5', .3), ('B5', 0)]: n(Lf, 'violins', p, 3.5, .32, pan, .5, attack=.1)
+for i, p in enumerate(['G5', 'B5', 'D6', 'G6', 'B6']): n(80.4 + i * .14, 'glockenspiel', p, .8, .4 + .04 * i, .25, .65)
+n(80.4, 'vibraphone', 'G4', 2.5, .35, -.2, .6); n(80.4, 'vibraphone', 'D5', 2.5, .32, .2, .6)
 N.sort(key=lambda e: e['t'])
 mix = S.render(N, dur=DUR + 1, master=False); mix = S.room(mix, size=.4, mix=.15)
 os.makedirs(os.path.join(HERE, 'music'), exist_ok=True)
