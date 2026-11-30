@@ -4,15 +4,15 @@
 @font-face{font-family:'DV';font-weight:700;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf)}
 @page{size:A4 landscape;margin:12mm 14mm}
 :root{--ink:#1f2433;--blue:#2a5cb3;--orange:#d97757;--line:#d9dce3;--soft:#f4f6fa}
-body{font-family:'DV',sans-serif;color:var(--ink);font-size:8.9pt;line-height:1.3;margin:0;background:#fff}
+body{font-family:'DV',sans-serif;color:var(--ink);font-size:8.5pt;line-height:1.27;margin:0;background:#fff}
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue);padding-bottom:4mm;margin-bottom:4mm}
 header .logos{display:flex;gap:8mm;align-items:center}
-header img.ak{height:13mm} header img.mg{height:17mm}
+header img.ak{height:11mm} header img.mg{height:14mm}
 h1{font-size:18pt;margin:0 0 1.5mm;letter-spacing:.2px}
 .sub{color:#5a6070;font-size:9pt}
 table{width:100%;border-collapse:collapse;margin-top:2mm}
 th{background:var(--blue);color:#fff;text-align:left;font-weight:700;padding:1.8mm 2.5mm;font-size:8.6pt}
-td{padding:1.5mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:1.25mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:var(--soft)}
 td.n{width:8mm;text-align:center;font-weight:700;color:#fff}
 td.n span{display:inline-block;width:6.5mm;height:6.5mm;line-height:6.5mm;border-radius:50%;background:var(--orange)}
@@ -20,7 +20,7 @@ td b{color:var(--blue)}
 .box{margin-top:3mm;padding:2.2mm 4mm;border-left:3px solid var(--blue);background:var(--soft)}
 .box.o{border-color:var(--orange)}
 .page2{page-break-before:always}
-.page2 img{width:100%;border:1px solid var(--line)}
+.page2 img{width:100%;max-height:128mm;object-fit:contain;border:1px solid var(--line)}
 .legend{display:flex;gap:7mm;margin:3mm 0 2mm;font-size:8.8pt;color:#4a5060}
 .legend i{display:inline-block;width:9mm;height:3px;vertical-align:middle;margin-right:2mm}
 .note{color:#6a7080;font-size:8pt;margin-top:3mm}
