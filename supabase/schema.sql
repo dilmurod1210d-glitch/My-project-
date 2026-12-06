@@ -988,6 +988,14 @@ begin
   end loop;
 end $$;
 
+-- Newer Supabase projects no longer grant table access to the API roles
+-- automatically. Grant it explicitly; RLS policies above still decide
+-- which rows each user may see or change.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
+
 -- Internal helpers must not be callable from the browser.
 revoke execute on function public.move_stock(bigint,bigint,numeric,text,bigint,text) from public, anon, authenticated;
 revoke execute on function public.next_number(text,date) from public, anon, authenticated;
