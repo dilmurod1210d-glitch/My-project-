@@ -1,0 +1,21 @@
+Aktiveron — "Битта шамчада нима бор?"
+
+Data and brand material (client's own, supplied by the client)
+- Composition, pack size and wording: MegavitFarm Aktiveron package dieline (assets/box-dieline.webp). See FACTS.md.
+- MegavitFarm logo (assets/megavitfarm-logo.jpg), supplied by the client.
+
+Voice
+- Narration: Microsoft Edge neural text-to-speech, voice uz-UZ-MadinaNeural, via edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0/GPL-3.0).
+  Check Microsoft's terms before commercial use of the synthesized voice.
+- Voice check: faster-whisper (MIT) with the Whisper "small" model (MIT), Systran/faster-whisper-small on Hugging Face.
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/)
+- PT Serif — ParaType (captions, title)
+- Caveat — Impallari Type (handwriting)
+- IBM Plex Mono — IBM (ticks, labels)
+
+Music and sound
+- Original score, foley and ambience synthesized in code (numpy) for this film; no samples.
+
+Code
+- Drawing engine adapted from the Lemo-Opuscar "Data Storytelling" style (engine.js); render and mux tools from its core/.

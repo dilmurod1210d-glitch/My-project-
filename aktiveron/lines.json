@@ -1,0 +1,59 @@
+[
+ {
+  "id": "l1",
+  "text": "Битта шамчада нима бор?",
+  "say": "Bitta shamchada nima bor?",
+  "t": 1.0
+ },
+ {
+  "id": "l2",
+  "text": "Активерон — болалар учун ректал суппозиторийлар.",
+  "say": "Aktiveron — bolalar uchun rektal suppozitoriylar.",
+  "t": 3.7
+ },
+ {
+  "id": "l3",
+  "text": "Ичида олтита табиий компонент.",
+  "say": "Ichida oltita tabiiy komponent.",
+  "t": 7.5
+ },
+ {
+  "id": "l4",
+  "text": "Эхинацея, узум донаги, мойчечак ва календула — 25 мг дан.",
+  "say": "Exinatseya, uzum donagi, moychechak va kalendula — yigirma besh milligrammdan.",
+  "asr": "Exinatseya, uzum donagi, moychechak va kalendula 25 milligrammdan.",
+  "t": 10.2
+ },
+ {
+  "id": "l5",
+  "text": "Ялпиз экстракти ва чаканда мойи — 50 мг дан.",
+  "say": "Yalpiz ekstrakti va chakanda moyi — ellik milligrammdan.",
+  "t": 15.8
+ },
+ {
+  "id": "l6",
+  "text": "Жами — 200 мг табиий таркиб.",
+  "say": "Jami — ikki yuz milligramm tabiiy tarkib.",
+  "asr": "Jami 200 mg tabiiy tarkib.",
+  "t": 24.2
+ },
+ {
+  "id": "l7",
+  "text": "Қутида — 12 та шамча.",
+  "say": "Qutida — o'n ikkita shamcha.",
+  "asr": "Qutida 12 ta shamcha.",
+  "t": 28.4
+ },
+ {
+  "id": "l8",
+  "text": "Мавсумий юкламалар даврида бола организмининг табиий ҳимоясини қўллаб-қувватлашга ёрдам беради.",
+  "say": "Mavsumiy yuklamalar davrida bola organizmining tabiiy himoyasini qo'llab-quvvatlashga yordam beradi.",
+  "t": 31.6
+ },
+ {
+  "id": "l9",
+  "text": "Биологик фаол қўшимча. Дори воситаси эмас.",
+  "say": "Biologik faol qo'shimcha. Dori vositasi emas.",
+  "t": 40.3
+ }
+]

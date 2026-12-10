@@ -1,0 +1,16 @@
+import { renderFilm, setTimeline, setCaptions, setLogo, subs, buildEvents, texts, DUR } from './film.js';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+await Promise.all(['400 40px "PT Serif"', '700 40px "PT Serif"', '500 40px Caveat', '600 40px Caveat', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map(f => document.fonts.load(f, 'Битта ҳқғў')));
+const get = async u => (await fetch(u)).json();
+const lines = await get('lines.json'), dur = await get('voices/dur.json'), words = await get('voices/words_rel.json');
+setTimeline(lines, words);
+setCaptions(lines, dur, words);
+const img = new Image(); img.src = 'assets/megavitfarm-logo.jpg'; await img.decode(); setLogo(img);
+window.DUR = DUR;
+window.EV = buildEvents();
+window.SUBS = subs();
+const Q = new URLSearchParams(location.search);
+window.render = t => renderFilm(g, t, { nosub: Q.has('nosub') });
+const scratch = new OffscreenCanvas(1920, 1080).getContext('2d');
+window.TEXTS = t => texts(scratch, t);
+window.READY = true;
